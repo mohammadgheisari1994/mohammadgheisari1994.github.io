@@ -6,12 +6,6 @@
     "role": "AI Engineer · Computer Vision & LLM Systems",
     "contacts": [
       {
-        "type": "phone",
-        "label": "+39 3279543719",
-        "value": "+39 3279543719",
-        "url": "tel:+393279543719"
-      },
-      {
         "type": "email",
         "label": "m.gheisari1994@gmail.com",
         "value": "m.gheisari1994@gmail.com",
@@ -188,7 +182,7 @@
             {
               "label": "Code and results on GitHub",
               "url": "https://github.com/mohammadgheisari1994/edge-anomaly-inspection",
-              "icon": "fab fa-github"
+              "icon": "github"
             }
           ],
           "narrative": [
@@ -279,6 +273,12 @@
               ]
             },
             {
+              "heading": "How it was built",
+              "body": [
+                "I set the design and the tests, and an AI coding agent wrote much of the code."
+              ]
+            },
+            {
               "heading": "What I would change",
               "body": [
                 "The search is the weakest part. A small compressed embedding model would probably fix most of it. I want to measure what it adds in size before I decide."
@@ -288,7 +288,8 @@
           "links": [
             {
               "label": "Code on GitHub",
-              "url": "https://github.com/mohammadgheisari1994/NeuroLingo"
+              "url": "https://github.com/mohammadgheisari1994/NeuroLingo",
+              "icon": "github"
             }
           ]
         },
@@ -447,7 +448,8 @@
           "heading": "How I work",
           "body": [
             "I start with the limits: the hardware next to the camera, the documents that may not leave the building, the user with no signal. They rule out most designs early.",
-            "Then I measure. In my public projects, every speed comes with the machine it ran on. If I have not tested something, I say so."
+            "Then I measure. In my public projects, every speed comes with the machine it ran on. If I have not tested something, I say so.",
+            "In my public projects, I set the design and the tests, and an AI coding agent wrote much of the code."
           ]
         },
         {

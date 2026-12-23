@@ -55,7 +55,7 @@ function project(p, i) {
         ${figure(p.title)}
         ${p.stack ? `<ul class="stack">${splitDots(p.stack).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
         ${p.confidentialNote ? `<p class="note">${esc(p.confidentialNote)}</p>` : ""}
-        ${(p.links || []).map((l) => `<p><a class="action" href="${esc(l.url)}"${ext(l.url)}><span>${esc(l.label)}</span>${icons.link}</a></p>`).join("")}
+        ${(p.links || []).map((l) => `<p><a class="action" href="${esc(l.url)}"${ext(l.url)}>${icons[l.icon] || ""}<span>${esc(l.label)}</span>${icons.link}</a></p>`).join("")}
         ${p.narrative ? `<details class="more"><summary>${icons.toggle}<span>Case study</span><span class="sr">: ${esc(p.title)}</span></summary>${narrative(p.narrative)}</details>` : p.bullets ? items(p.bullets, "prose") : ""}
     </article>`;
 }
