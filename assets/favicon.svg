@@ -1,3 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <text x="50%" y="58%" text-anchor="middle" font-size="30" font-family="Vivaldi, 'Vivaldi Italic', 'Zapfino', 'Brush Script MT', cursive" font-weight="900" fill="#fa06d1" stroke="#fa06d1" stroke-width="5" paint-order="stroke fill">M</text>
+  <defs><linearGradient id="h" x1="10" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#8a2be0"/><stop offset=".4" stop-color="#d6246e"/><stop offset=".75" stop-color="#fb921f"/><stop offset="1" stop-color="#ffe27a"/>
+  </linearGradient></defs>
+  <rect width="64" height="64" rx="10" fill="#120b2e"/>
+  <path d="M13 48V17l19 21 19-21v31" fill="none" stroke="url(#h)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

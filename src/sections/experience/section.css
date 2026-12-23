@@ -1,9 +1,0 @@
-.experience [data-experience-list] {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.job-meta {
-    margin-bottom: 0.9rem;
-}
