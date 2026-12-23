@@ -22,7 +22,7 @@ void eye(out vec3 p,out vec3 k,out float I,out float s){
  if(a<.86){float u=a/.86;float f=floor(u*1400.);float fa=f/1400.*6.28318;float t=pow(b,.82);float bun=h(f*1.17);
   float r=mix(B,1.,t);fa+=.055*sin(t*7.+bun*6.28)*(.4+bun)+.035*sin(floor(fa*9.)+t*4.)+(c-.5)*.007;
   float z=.13*exp(-pow((t-.27)/.09,2.))-.10*t+.05*sin(bun*40.+t*9.)+(d-.5)*.03;
-  p=vec3(cos(fa)*r,sin(fa)*r,z);k=iris(t,f);k=mix(k,mix(BLUE,CYAN,.25+.4*bun)*.8,(1.-E)*.9);
+  p=vec3(cos(fa)*r,sin(fa)*r,z);k=iris(t,f);k=mix(k,mix(BLUE,CYAN,.25+.4*bun)*.8,(1.-E)*.08);
   I=(.22+1.7*pow(bun,3.))*(.6+.3*sin(t*22.+bun*20.));I*=smoothstep(1.,.86,t)*.92+.08;I*=1.+1.3*exp(-pow((t-.26)/.10,2.));s=.0052*(.5+c);}
  else if(a<.92){float fa=(a-.86)/.06*6.28318;float r=1.+(b-.5)*.07*(1.+c);p=vec3(cos(fa)*r,sin(fa)*r,-.12);k=vec3(.10,.22,1.);I=.55;s=.006;}
  else{float r=1.08+pow(b,2.2)*2.6;float fa=(a-.92)/.08*6.28318+T*.05/(r*r)*(.5+c)*4.;p=vec3(cos(fa)*r,sin(fa)*r,(c-.5)*1.6);k=mix(vec3(.12,.35,1.),vec3(1.,.55,.15),step(.86,d));I=.9*exp(-(r-1.)*.9);s=.004+.007*d*d;}}
@@ -93,8 +93,8 @@ const wide = () => innerWidth >= 1088;
 // Where each shape stands. at: [x, y, size] in half-screen-heights. dim: brightness behind text. pupil: iris opening.
 const scenes = {
     eye: { shape: 0, at: (r) => (r > 1.05 ? [r * 0.46, 0.11, Math.min(0.78, r * 0.5)] : [0, 0.14, r * 0.88]), dim: 1, pupil: 0, eye: 1 },
-    dive: { shape: 0, at: (r) => inside(r, 0.55, 0), dim: 0.6, quiet: 1, pupil: 0.52, eye: 0 },
-    deep: { shape: 0, at: (r) => inside(r, 0.62, 0.2), dim: 0.6, quiet: 1, pupil: 0.52, eye: 0 },
+    dive: { shape: 0, at: (r) => inside(r, 0.36, 0), dim: 0.8, quiet: 1, pupil: 0.52, eye: 0 },
+    deep: { shape: 0, still: 1, at: (r) => inside(r, 0.46, 0.12), dim: 0.7, quiet: 1, pupil: 0.52, eye: 0 },
     board: { shape: 2, at: (r) => side(r, 0.88), dim: 1, eye: 0 },
     wave: { shape: 3, at: (r) => side(r, 0.84), dim: 1, eye: 0 },
     weld: { shape: 4, at: (r) => side(r, 0.80), dim: 1, eye: 0 },
@@ -105,8 +105,8 @@ const scenes = {
 // On wide screens a shape gets the free space right of the text. On phones it gets half a screen above
 // the text (see the CSS) and fades as the text arrives.
 let gap = [0.6, 1];
-// Inside the pupil: its edge curves through the free space on wide screens and lies off screen on phones.
-const inside = (r, part, y) => (wide() ? [-0.5 * r, y, ((gap[0] + (1 - gap[0]) * part + 0.5) * r) / 0.52] : [0, 0, Math.hypot(r, 1) / 0.5]);
+// Zoomed into the eye. On wide screens the iris curves through the free space; on phones it surrounds the text.
+const inside = (r, part, y) => (wide() ? [-0.5 * r, y, ((gap[0] + (1 - gap[0]) * part + 0.5) * r) / 0.52] : [0, y, Math.max(1.02, r * 1.3)]);
 const side = (r, s) => (wide() ? [(gap[0] + 1) * 0.5 * r, 0.02, s * clamp((1 - gap[0]) * r * 0.92, 0.35, 0.95)] : [0, 0.44, Math.min(s, 1) * r * 0.86]);
 
 export function startEye() {
@@ -168,7 +168,9 @@ export function startEye() {
             if (p >= 1) { i = n; k = 0; } else { i = n - 1; k = p; break; }
         }
         const next = stops[k > 0 ? i + 1 : i], top = next.el.getBoundingClientRect().top / innerHeight, ease = (v) => v * v * (3 - 2 * v);
-        const lit = wide() ? 1 : ease(clamp((0.6 - top) / 0.35, 0, 1)) * ease(clamp((top + 0.30) / 0.27, 0, 1));
+        // Bright while the shape has the screen to itself, faint once text is over it.
+        const lit = wide() ? 1 : next.scene.still ? 0 : next.scene.quiet ? ease(clamp((top - 0.2) / 0.35, 0, 1))
+            : ease(clamp((0.6 - top) / 0.35, 0, 1)) * ease(clamp((top + 0.30) / 0.27, 0, 1));
         const from = stops[i].scene, to = (stops[i + 1] || stops[i]).scene, e = k * k * (3 - 2 * k), a = from.at(ratio), b = to.at(ratio);
         view = {
             from, to, k, lit,
@@ -177,7 +179,7 @@ export function startEye() {
         };
         // Diving in or out, the iris passes behind the contact links: dim it on the way.
         if (from.shape === to.shape && from.eye !== to.eye) view.dim *= 1 - 0.68 * ease(Math.min(1, 3 * Math.min(k, 1.15 - k)));
-        if (!wide()) view.lit *= 1 - mix(from.quiet || 0, to.quiet || 0, e);
+        view.faint = mix(0.05, 0.075, mix(from.quiet || 0, to.quiet || 0, e));
         if (!held) return;
         const w = clamp((performance.now() - warpAt) / 1200, 0, 1), m = ease(w), was = held, now = view;
         if (w >= 1) { held = null; return; }
@@ -185,7 +187,7 @@ export function startEye() {
         view = {
             from: chief(was), to: chief(now), k: w,
             at: [mix(was.at[0], now.at[0], m), mix(was.at[1], now.at[1], m), Math.exp(mix(Math.log(was.at[2]), Math.log(now.at[2]), m))],
-            dim: mix(was.dim, now.dim, m), eye: mix(was.eye, now.eye, m), open: mix(was.open, now.open, m), lit: mix(was.lit, now.lit, m)
+            dim: mix(was.dim, now.dim, m), eye: mix(was.eye, now.eye, m), open: mix(was.open, now.open, m), lit: mix(was.lit, now.lit, m), faint: mix(was.faint, now.faint, m)
         };
     }
 
@@ -242,7 +244,7 @@ export function startEye() {
         // Behind text the light is turned down; on wide screens only on the text side.
         const quiet = Math.min(1, (1 - view.eye) * 1.7);
         if (wide()) gl.uniform3f(post.u("X"), mix(1, 0.05, quiet), (gap[0] + 1) / 2 - 0.02, (gap[0] + 1) / 2 + 0.08);
-        else gl.uniform3f(post.u("X"), mix(1, 0.05 + 0.95 * view.lit, quiet), 2, 3);
+        else gl.uniform3f(post.u("X"), mix(1, view.faint + (1 - view.faint) * view.lit, quiet), 2, 3);
         triangle();
     }
 

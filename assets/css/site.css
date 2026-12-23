@@ -199,7 +199,7 @@ details[open] > summary .bar-v { transform: scaleY(0); }
 .foot-name { font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
 
 @media (max-width: 67.99rem) { .motion { position: absolute; top: calc(100svh - 3.75rem); bottom: auto; } }
-@media (max-width: 67.99rem) { .project, #experience, #skills { padding-top: 56vh; } .project { border-top: 0; } .project + .project { margin-top: 2rem; } }
+@media (max-width: 67.99rem) { .project, #experience, #skills { padding-top: 56vh; } #about { padding-top: 48vh; } .project { border-top: 0; } .project + .project { margin-top: 2rem; } }
 @media (max-width: 45rem) { h1 { font-size: 12.8vw; } }
 @media (max-width: 52rem) { .contacts { grid-template-columns: repeat(2, auto); } }
 @media (max-width: 36rem) { .contacts { gap: 0 1rem; font-size: .9rem; } .contacts .icon { display: none; } .hero-foot, .foot > div { padding-right: 0; padding-bottom: 3.25rem; } }
