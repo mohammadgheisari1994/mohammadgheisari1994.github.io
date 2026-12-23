@@ -18,19 +18,12 @@ function contactLinks(contacts = []) {
 
 function hero(profile) {
     const first = profile.firstName || profile.fullName;
-    return `<header class="hero" id="top">
-        <canvas class="plate" id="plate" aria-hidden="true"></canvas>
-        <div class="marks" id="marks" aria-hidden="true"></div>
-        <div class="hero-in">
-            <h1><span>${esc(first)}</span> <span>${esc(profile.lastName || "")}</span></h1>
-            <div class="seam" id="seam"></div>
-            <div class="hero-foot">
-                <p class="role">${splitDots(profile.role).map((r) => `<span>${esc(r)}</span>`).join(" ")}</p>
-                <ul class="contacts">${contactLinks(profile.contacts)}</ul>
-            </div>
+    return `<header class="hero" id="top" data-scene="eye">
+        <h1><span>${esc(first)}</span> <span>${esc(profile.lastName || "")}</span></h1>
+        <div class="hero-foot">
+            <p class="role">${splitDots(profile.role).map((r) => `<span>${esc(r)}</span>`).join(" ")}</p>
+            <ul class="contacts">${contactLinks(profile.contacts)}</ul>
         </div>
-        <p class="plate-note"><span>Simulated weld pass. Move across the plate to heat it.</span>
-            <button type="button" id="plate-toggle" aria-pressed="false">${icons.pause}${icons.play}<span class="sr">Pause the simulation</span></button></p>
     </header>`;
 }
 
@@ -53,8 +46,9 @@ function narrative(blocks) {
     return blocks.map((b) => `<div class="split"><h4>${esc(b.heading || "")}</h4><div class="prose">${paras(b.body)}${b.points ? `<dl class="points">${b.points.map((p) => `<dt>${esc(p.label)}</dt><dd>${esc(p.text)}</dd>`).join("")}</dl>` : ""}</div></div>`).join("");
 }
 
-function project(p) {
-    return `<article class="project">
+const projectScenes = ["board", "wave", "weld"];
+function project(p, i) {
+    return `<article class="project" data-scene="${projectScenes[i % 3]}">
         <h3>${esc(p.title)}</h3>
         ${facts(p.organization && esc(p.organization), p.subtitle && esc(p.subtitle), p.date && esc(p.date), p.status && esc(p.status))}
         ${p.tagline ? `<p class="tagline">${esc(p.tagline)}</p>` : ""}
@@ -86,6 +80,7 @@ const interests = (d) => `<ul class="interests">${d.items.map((i) => `<li><h3>${
 
 const renderers = { about, projects, experience, skills, education, certificates, languages, interests };
 // Work first, then background. Any section added to content.json without a renderer is ignored.
+const sectionScenes = { about: "dive", highlights: "deep", experience: "strand", skills: "clusters" };
 const order = ["about", "highlights", "projects", "experience", "skills", "education", "certificates", "languages", "interests"];
 
 export function renderPage(data) {
@@ -95,12 +90,14 @@ export function renderPage(data) {
             : data.sections[id] && { id, title: data.sections[id].title, html: renderers[id](data.sections[id]) })
         .filter(Boolean);
     return `<a class="skip" href="#about">Skip to content</a>
+    <canvas id="eye" aria-hidden="true"></canvas>
     ${hero(data.profile)}
     <div class="body">
         <nav class="rail" aria-label="Sections"><ol>${list.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join("")}</ol></nav>
-        <main>${list.map((s) => `<section id="${s.id}" aria-labelledby="h-${s.id}"><h2 id="h-${s.id}">${esc(s.title)}</h2>${s.html}</section>`).join("")}</main>
+        <main>${list.map((s) => `<section id="${s.id}"${sectionScenes[s.id] ? ` data-scene="${sectionScenes[s.id]}"` : ""} aria-labelledby="h-${s.id}"><h2 id="h-${s.id}">${esc(s.title)}</h2>${s.html}</section>`).join("")}</main>
     </div>
-    <footer class="foot"><div><p class="foot-name">${esc(data.profile.fullName)}</p><ul class="contacts">${contactLinks(data.profile.contacts)}</ul></div></footer>`;
+    <button type="button" class="motion" id="motion" aria-pressed="false" aria-label="Pause the background">${icons.pause}${icons.play}</button>
+    <footer class="foot" data-scene="close"><div><p class="foot-name">${esc(data.profile.fullName)}</p><ul class="contacts">${contactLinks(data.profile.contacts)}</ul></div></footer>`;
 }
 
 export function fingerprint(text) {

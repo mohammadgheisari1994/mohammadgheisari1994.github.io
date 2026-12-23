@@ -1,4 +1,4 @@
-import { startPlate } from "./plate.js";
+import { startEye } from "./eye.js";
 
 const app = document.getElementById("app");
 
@@ -42,5 +42,5 @@ function initRail() {
 
 await refreshIfStale();
 initRail();
-startPlate();
+startEye();
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

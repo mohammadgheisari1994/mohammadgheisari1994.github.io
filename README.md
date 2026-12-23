@@ -21,8 +21,8 @@ The figures in `src/figures.js` repeat a few numbers from `content.json`. Change
 ## Structure
 - `index.html`: page shell plus the pre-rendered content (generated between the `#app` markers)
 - `data/content.json`: all text
-- `assets/css/site.css`: styles; `assets/fonts`: self-hosted Archivo and Source Serif 4 (OFL)
+- `assets/css/site.css`: styles; `assets/fonts`: self-hosted Archivo (OFL)
 - `src/render.js`, `src/figures.js`, `src/icons.js`: content to HTML
-- `src/plate.js`: the heat simulation in the header
+- `src/eye.js`: the particle eye behind the page and the shape it takes in each section
 - `src/main.js`: section rail and start-up
 - `tools/build.mjs`: writes the pre-rendered page
