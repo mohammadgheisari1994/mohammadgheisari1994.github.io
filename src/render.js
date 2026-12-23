@@ -12,7 +12,7 @@ const figure = (title) => (figures[title] ? figures[title]() : "");
 
 function contactLinks(contacts = []) {
     return contacts
-        .map((c) => `<li><a href="${esc(c.url)}"${c.download ? " download" : ext(c.url)}>${icons[c.type] || icons.link}<span>${esc(c.label || c.value)}</span></a></li>`)
+        .map((c) => `<li><a${c.type === "resume" ? ' class="get"' : ""} href="${esc(c.url)}"${c.download ? " download" : ext(c.url)}>${icons[c.type] || icons.link}<span>${esc(c.label || c.value)}</span></a></li>`)
         .join("");
 }
 

@@ -40,7 +40,34 @@ function initRail() {
     update();
 }
 
+// Links within the page: the text fades, the particles change shape, the new section fades in.
+function initJumps() {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    addEventListener("click", (event) => {
+        const link = event.target.closest?.('a[href^="#"]');
+        const target = link && document.querySelector(link.hash || "#top");
+        if (!target || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        const land = () => {
+            eye?.warp();
+            target.scrollIntoView({ behavior: "instant" });
+            target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+            try { history.pushState(null, "", link.hash); } catch { /* sandboxed preview */ }
+        };
+        clearTimeout(timer);
+        if (calm.matches || !eye) return land();
+        document.body.classList.add("jumping");
+        timer = setTimeout(() => {
+            land();
+            timer = setTimeout(() => document.body.classList.remove("jumping"), 380);
+        }, 240);
+    });
+}
+
 await refreshIfStale();
+const eye = startEye();
 initRail();
-startEye();
+initJumps();
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

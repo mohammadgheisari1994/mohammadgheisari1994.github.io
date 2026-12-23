@@ -7,7 +7,7 @@ const H = `#version 300 es
 precision highp float;out vec4 o;uniform vec2 R;uniform float T;uniform vec2 M;uniform vec3 P;uniform float E;
 `;
 const POINTS = `#version 300 es
-precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform vec3 C;uniform vec3 P;uniform float N;uniform float D;uniform float B;uniform int A0;uniform int A1;uniform float K;uniform float Q;out vec3 col;out float sh;
+precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform vec3 C;uniform vec3 P;uniform float N;uniform float D;uniform float B;uniform int A0;uniform int A1;uniform float K;uniform float Q;uniform float E;out vec3 col;out float sh;
 float h(float n){return fract(sin(n)*43758.5453123);}
 vec3 iris(float t,float f){float edge=.30+.16*(h(f*3.7)-.5)+.05*sin(f*.7);
  vec3 gold=mix(vec3(1.,.36,.04),vec3(1.,.80,.30),smoothstep(0.,.22,t));
@@ -22,7 +22,7 @@ void eye(out vec3 p,out vec3 k,out float I,out float s){
  if(a<.86){float u=a/.86;float f=floor(u*1400.);float fa=f/1400.*6.28318;float t=pow(b,.82);float bun=h(f*1.17);
   float r=mix(B,1.,t);fa+=.055*sin(t*7.+bun*6.28)*(.4+bun)+.035*sin(floor(fa*9.)+t*4.)+(c-.5)*.007;
   float z=.13*exp(-pow((t-.27)/.09,2.))-.10*t+.05*sin(bun*40.+t*9.)+(d-.5)*.03;
-  p=vec3(cos(fa)*r,sin(fa)*r,z);k=iris(t,f);
+  p=vec3(cos(fa)*r,sin(fa)*r,z);k=iris(t,f);k=mix(k,mix(BLUE,CYAN,.25+.4*bun)*.8,(1.-E)*.9);
   I=(.22+1.7*pow(bun,3.))*(.6+.3*sin(t*22.+bun*20.));I*=smoothstep(1.,.86,t)*.92+.08;I*=1.+1.3*exp(-pow((t-.26)/.10,2.));s=.0052*(.5+c);}
  else if(a<.92){float fa=(a-.86)/.06*6.28318;float r=1.+(b-.5)*.07*(1.+c);p=vec3(cos(fa)*r,sin(fa)*r,-.12);k=vec3(.10,.22,1.);I=.55;s=.006;}
  else{float r=1.08+pow(b,2.2)*2.6;float fa=(a-.92)/.08*6.28318+T*.05/(r*r)*(.5+c)*4.;p=vec3(cos(fa)*r,sin(fa)*r,(c-.5)*1.6);k=mix(vec3(.12,.35,1.),vec3(1.,.55,.15),step(.86,d));I=.9*exp(-(r-1.)*.9);s=.004+.007*d*d;}}
@@ -45,11 +45,11 @@ void weld(out vec3 p,out vec3 k,out float I,out float s){float x=a*2.4-1.2,y=(fl
  k=mix(mix(BLUE,CYAN,g*.75),mix(GOLD,vec3(1.,.9,.65),clamp(ht*1.1-.35,0.,1.)),clamp(ht*1.7,0.,1.));I=.26+.55*g+2.3*ht;s=.0055;p.xy=rot(.38)*p.xy;p.yz=rot(-.92+.06*sin(T*.3))*p.yz;}
 void strand(out vec3 p,out vec3 k,out float I,out float s){float t=a*2.-1.;if(c<.80){float f=floor(b*9.);float an=t*4.4+f*.698+T*.22;float r=.17+.09*sin(t*3.2+f*1.3+T*.3)+(d-.5)*.02;
   p=vec3(cos(an)*r,t*1.15,sin(an)*r);k=mix(BLUE,CYAN,.5+.5*sin(f*2.+t*5.));I=.42;s=.0052;}
- else{float n=floor(b*5.);float an=a*6.283;float r=.34+.02*sin(an*3.+T)+(d-.5)*.022;p=vec3(cos(an)*r,.88-n*.44,sin(an)*r);k=GOLD;I=.62;s=.0056;}p.yz=rot(.38)*p.yz;p.xy=rot(-.10)*p.xy;}
+ else{float n=floor(b*5.);float an=a*6.283;float r=.34+.02*sin(an*3.+T)+(d-.5)*.022;p=vec3(cos(an)*r,.88-n*.44,sin(an)*r);k=n<1.?GOLD:mix(BLUE,CYAN,.75);I=n<1.?.95:.42;s=.0056;}p.yz=rot(.38)*p.yz;p.xy=rot(-.10)*p.xy;}
 vec3 fib(float n){float y=1.-(n+.5)/9.*2.;float r=sqrt(1.-y*y);float t=n*2.39996;return vec3(cos(t)*r,y,sin(t)*r)*.82;}
 void clusters(out vec3 p,out vec3 k,out float I,out float s){float n=floor(b*9.);vec3 o=fib(n);vec3 u=vec3(sin(c*3.14159)*cos(d*6.283),sin(c*3.14159)*sin(d*6.283),cos(c*3.14159));s=.0055;
  if(a<.50){p=o+u*.17*pow(fract(a*91.),.6);k=mix(CYAN,BLUE,fract(a*91.));I=.34;}
- else if(a<.56){p=o+u*.045;k=GOLD;I=.62;}
+ else if(a<.56){p=o+u*.045;k=mix(CYAN,vec3(.8,.95,1.),.5);I=.55;}
  else if(a<.80){vec3 e=fib(mod(n+(d<.5?2.:3.),9.));p=mix(o,e,c)+(fract(a*77.)-.5)*.012+normalize(o+e+.01)*.10*sin(c*3.1416);float w=fract(c-T*.18-n*.3);k=mix(BLUE,CYAN,w);I=.35+1.8*pow(w,12.);}
  else{p=u*(1.02+.05*fract(a*51.));k=BLUE;I=.30;s=.0045;}p.xz=rot(T*.13)*p.xz;p.yz=rot(.30)*p.yz;}
 void shape(int n,out vec3 p,out vec3 k,out float I,out float s){if(n==0)eye(p,k,I,s);else if(n==2)board(p,k,I,s);else if(n==3)wave(p,k,I,s);else if(n==4)weld(p,k,I,s);else if(n==5)strand(p,k,I,s);else clusters(p,k,I,s);}
@@ -68,10 +68,12 @@ const DOT = `#version 300 es
 precision highp float;in vec3 col;in float sh;out vec4 o;void main(){vec2 u=gl_PointCoord*2.-1.;float a=max(0.,1.-dot(u,u));o=vec4(col*a,1.);}`;
 const BACK = H+`void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec2 q=(u-P.xy)/P.z;float r=length(q);float on=smoothstep(.8,2.6,T);
  vec3 c=vec3(.004,.006,.020)+vec3(.012,.035,.15)*exp(-r*.95)*on*mix(.55,1.,E);c+=vec3(.05,.022,.004)*exp(-abs(r-.55)*3.)*on*E;c*=mix(1.,smoothstep(.22,.75,r),on*E);o=vec4(c,1);}`;
-const GLINT = H+`void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec2 g=clamp(M,vec2(-2.,-1.),vec2(1.6,1.));vec2 q=(u-P.xy)/P.z-g*.10;float on=smoothstep(2.,3.4,T)*E*E*E*E;
- vec2 a=q-vec2(-.20,.27)+g*.05;a=mat2(.96,.28,-.28,.96)*a;vec2 b=abs(a)-vec2(.070,.048);float d=length(max(b,0.))-.030;
- float w=smoothstep(.012,-.012,d)*(1.-.75*smoothstep(.006,.0,min(abs(a.x+.01),abs(a.y))));vec3 c=vec3(.80,.92,1.)*w*(1.+a.y*4.);
- float r=length(q-vec2(.06,-.08));c+=vec3(.05,.092,.165)*smoothstep(.05,0.,abs(r-.78))*smoothstep(.2,.95,dot(normalize(q),normalize(vec2(.6,-.8))));o=vec4(c*on,1);}`;
+// A detection frame locks on to the eye and follows it: the same mark that flags the defect on the circuit board.
+const GLINT = H+`uniform float B;void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec2 g=clamp(M,vec2(-2.,-1.),vec2(1.6,1.));float on=smoothstep(2.1,3.2,T);
+ vec2 q=(u-P.xy)/P.z-g*.075;float px=2./(R.y*P.z);float h=1.03+.55*pow(1.-on,3.)+.10*(B-.33);
+ vec2 a=abs(q);float edge=abs(max(a.x,a.y)-h);float line=smoothstep(.0065+px,.0065,edge)*step(h*.80,min(a.x,a.y));
+ vec3 c=vec3(1.,.66,.20)*line*1.15;float r=length(q-vec2(.03,-.05));c+=vec3(.05,.092,.165)*smoothstep(.05,0.,abs(r-.78))*smoothstep(.2,.95,dot(normalize(q),normalize(vec2(.6,-.8))));
+ o=vec4(c*on*E*E*E*E,1);}`;
 const DOWN = `#version 300 es
 precision highp float;uniform sampler2D A;uniform vec2 S;uniform vec2 K;out vec4 o;void main(){vec2 u=gl_FragCoord.xy/S;vec4 c=vec4(0);
  if(K.x+K.y==0.){vec2 e=1./S;c=(texture(A,u+e*vec2(.25,.25))+texture(A,u-e*vec2(.25,.25))+texture(A,u+e*vec2(-.25,.25))+texture(A,u+e*vec2(.25,-.25)))*.25;c.rgb=max(c.rgb-.55,0.)+c.rgb*.12;c.rgb=min(c.rgb,vec3(6.));}
@@ -90,19 +92,21 @@ const wide = () => innerWidth >= 1088;
 
 // Where each shape stands. at: [x, y, size] in half-screen-heights. dim: brightness behind text. pupil: iris opening.
 const scenes = {
-    eye: { shape: 0, at: (r) => (r > 1.05 ? [r * 0.43, 0.09, 0.84] : [0, 0.16, r * 0.92]), dim: 1, pupil: 0, eye: 1 },
-    dive: { shape: 0, at: (r) => (wide() ? [-0.42 * r, 0, r * 2.0] : [0, 0, 2.15]), dim: 0.75, pupil: 0.52, eye: 0 },
-    deep: { shape: 0, at: (r) => (wide() ? [-0.62 * r, 0.25, r * 2.35] : [0, 0, 2.6]), dim: 0.75, pupil: 0.52, eye: 0 },
+    eye: { shape: 0, at: (r) => (r > 1.05 ? [r * 0.46, 0.11, Math.min(0.78, r * 0.5)] : [0, 0.14, r * 0.88]), dim: 1, pupil: 0, eye: 1 },
+    dive: { shape: 0, at: (r) => inside(r, 0.55, 0), dim: 0.6, quiet: 1, pupil: 0.52, eye: 0 },
+    deep: { shape: 0, at: (r) => inside(r, 0.62, 0.2), dim: 0.6, quiet: 1, pupil: 0.52, eye: 0 },
     board: { shape: 2, at: (r) => side(r, 0.88), dim: 1, eye: 0 },
     wave: { shape: 3, at: (r) => side(r, 0.84), dim: 1, eye: 0 },
     weld: { shape: 4, at: (r) => side(r, 0.80), dim: 1, eye: 0 },
     strand: { shape: 5, at: (r) => side(r, 1.45), dim: 1, eye: 0 },
     clusters: { shape: 6, at: (r) => side(r, 0.76), dim: 1, eye: 0 },
-    close: { shape: 0, at: (r) => (r > 1.05 ? [0, 0.16, 0.74] : [0, 0.26, r * 0.86]), dim: 1, pupil: 0, eye: 1 }
+    close: { shape: 0, at: (r) => (r > 1.05 ? [0, 0.17, 0.72] : [0, 0.24, r * 0.84]), dim: 1, pupil: 0, eye: 1 }
 };
 // On wide screens a shape gets the free space right of the text. On phones it gets half a screen above
 // the text (see the CSS) and fades as the text arrives.
 let gap = [0.6, 1];
+// Inside the pupil: its edge curves through the free space on wide screens and lies off screen on phones.
+const inside = (r, part, y) => (wide() ? [-0.5 * r, y, ((gap[0] + (1 - gap[0]) * part + 0.5) * r) / 0.52] : [0, 0, Math.hypot(r, 1) / 0.5]);
 const side = (r, s) => (wide() ? [(gap[0] + 1) * 0.5 * r, 0.02, s * clamp((1 - gap[0]) * r * 0.92, 0.35, 0.95)] : [0, 0.44, Math.min(s, 1) * r * 0.86]);
 
 export function startEye() {
@@ -153,6 +157,7 @@ export function startEye() {
 
     // Each element with data-scene pulls its shape in while its top edge travels up the screen.
     const stops = [...document.querySelectorAll("[data-scene]")].map((el) => ({ el, scene: scenes[el.dataset.scene] }));
+    let held = null, warpAt = 0;
     function look() {
         gap[0] = (main.getBoundingClientRect().right / innerWidth) * 2 - 1;
         const ratio = innerWidth / innerHeight;
@@ -169,6 +174,18 @@ export function startEye() {
             from, to, k, lit,
             at: [mix(a[0], b[0], e), mix(a[1], b[1], e), Math.exp(mix(Math.log(a[2]), Math.log(b[2]), e))],
             dim: mix(from.dim, to.dim, e), eye: mix(from.eye, to.eye, e), open: mix(from.pupil || 0, to.pupil || 0, e)
+        };
+        // Diving in or out, the iris passes behind the contact links: dim it on the way.
+        if (from.shape === to.shape && from.eye !== to.eye) view.dim *= 1 - 0.68 * ease(Math.min(1, 3 * Math.min(k, 1.15 - k)));
+        if (!wide()) view.lit *= 1 - mix(from.quiet || 0, to.quiet || 0, e);
+        if (!held) return;
+        const w = clamp((performance.now() - warpAt) / 1200, 0, 1), m = ease(w), was = held, now = view;
+        if (w >= 1) { held = null; return; }
+        const chief = (v) => (v.k < 0.5 ? v.from : v.to);
+        view = {
+            from: chief(was), to: chief(now), k: w,
+            at: [mix(was.at[0], now.at[0], m), mix(was.at[1], now.at[1], m), Math.exp(mix(Math.log(was.at[2]), Math.log(now.at[2]), m))],
+            dim: mix(was.dim, now.dim, m), eye: mix(was.eye, now.eye, m), open: mix(was.open, now.open, m), lit: mix(was.lit, now.lit, m)
         };
     }
 
@@ -211,7 +228,7 @@ export function startEye() {
         gl.uniform1f(points.u("B"), mix(pupil, view.open || pupil, view.open ? clamp(view.open / 0.52, 0, 1) : 0));
         gl.uniform1f(points.u("D"), 1.25 * Math.min(2.2, 216000 / count + 0.1) * view.dim);
         gl.drawArrays(gl.POINTS, 0, count);
-        common(glint); triangle();
+        common(glint); gl.uniform1f(glint.u("B"), pupil); triangle();
         gl.disable(gl.BLEND);
         pass(rt[1], rt[0].t, 0, 0); pass(rt[2], rt[1].t, 1, 0); pass(rt[1], rt[2].t, 0, 1); pass(rt[3], rt[1].t, 1, 0);
         pass(rt[4], rt[3].t, 0, 1); pass(rt[3], rt[4].t, 1.5, 0); pass(rt[4], rt[3].t, 0, 1.5);
@@ -223,8 +240,8 @@ export function startEye() {
         gl.uniform1f(post.u("T"), time);
         gl.uniform4f(post.u("U"), x + clamp((pointer.x - x) / s, -2, 1.6) * s * 0.045, y + clamp((pointer.y - y) / s, -1, 1) * s * 0.045, pupil * s, view.eye * clamp((time - 1.6) / 1.4, 0, 1));
         // Behind text the light is turned down; on wide screens only on the text side.
-        const quiet = 1 - view.eye;
-        if (wide()) gl.uniform3f(post.u("X"), mix(1, 0.14, quiet), (gap[0] + 1) / 2 - 0.05, (gap[0] + 1) / 2 + 0.06);
+        const quiet = Math.min(1, (1 - view.eye) * 1.7);
+        if (wide()) gl.uniform3f(post.u("X"), mix(1, 0.05, quiet), (gap[0] + 1) / 2 - 0.02, (gap[0] + 1) / 2 + 0.08);
         else gl.uniform3f(post.u("X"), mix(1, 0.05 + 0.95 * view.lit, quiet), 2, 3);
         triangle();
     }
@@ -272,4 +289,5 @@ export function startEye() {
     window.eyeStill = (t, scale) => { cancelAnimationFrame(frame); quality = scale; time = t; pointer.seen = 1e9; [pointer.x, pointer.y] = [0.2, 0.1]; pupil = 0.35; size(); draw(); gl.finish(); return canvas.toDataURL(); };
     size();
     if (!location.search.includes("hold")) setPaused(still.matches);
+    return { warp() { if (!paused) { held = view; warpAt = performance.now(); } } };
 }

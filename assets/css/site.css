@@ -3,7 +3,7 @@
 /* The eye's own colours. Blue and cyan carry structure. Gold is rare: it marks only what to look at or press. */
 :root {
     --night: #03040c;
-    --ink: #eef2ff;
+    --ink: #e9eefc;
     --soft: #a9b6d9;
     --line: #26325c;
     --blue: #2f6bff;
@@ -15,8 +15,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 2rem; }
-body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625rem/1.65 var(--display); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 2rem; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.125rem/1.65 var(--display); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; }
@@ -38,7 +38,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Hero */
 .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 6rem; padding: clamp(1.5rem, 3.6vw, 3.25rem) var(--gutter) clamp(1.5rem, 3.6vw, 3rem); }
-h1 { font-size: clamp(2rem, min(6.3vw, 14vh), 7.5rem); font-weight: 640; font-stretch: 118%; line-height: .95; letter-spacing: -.035em; }
+/* Name and section titles: tall, narrow, heavy */
+h1, h2, .foot-name { font-family: var(--display); font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; line-height: .84; }
+h1 { font-size: min(9.4vw, 27vh); margin-left: -.03em; }
 h1 span { display: block; }
 .hero-foot { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; text-shadow: 0 0 12px var(--night); }
 .hero-foot, .foot > div { padding-right: 2.5rem; }
@@ -46,6 +48,7 @@ h1 span { display: block; }
 .role span { display: block; }
 .contacts { display: grid; grid-template-columns: repeat(3, auto); gap: .1rem 2.25rem; font: 500 1rem/1.4 var(--display); }
 .contacts a { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 0; color: var(--ink); text-decoration-color: #6d7db3; white-space: nowrap; }
+.contacts .get { color: var(--gold); font-weight: 640; }
 .contacts a:hover { color: var(--gold); text-decoration-color: currentColor; }
 
 /* Rail: a seam that is hot where you are reading */
@@ -57,7 +60,7 @@ h1 span { display: block; }
 main { min-width: 0; }
 section { padding: clamp(5rem, 13vw, 11rem) 0 0; }
 section:last-child { padding-bottom: clamp(4rem, 9vw, 8rem); }
-h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); font-weight: 640; font-stretch: 118%; line-height: 1; letter-spacing: -.025em; margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+h2 { font-size: clamp(3rem, 6.4vw, 5.75rem); margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
 
 @media (min-width: 68rem) {
     .body { display: grid; grid-template-columns: 9.5rem minmax(0, min(42rem, 48vw)); gap: clamp(2rem, 4vw, 5rem); }
@@ -76,6 +79,11 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); font-weight: 640; font-stretch: 118
     .rail a { padding: .9rem 0 .75rem; border-bottom: 4px solid transparent; }
     .rail a[aria-current] { border-image: linear-gradient(90deg, var(--blue), var(--cyan), var(--gold)) 1; }
 }
+
+/* A jump between sections: text steps aside while the particles change shape */
+main, .hero-foot, h1, .foot > div { transition: opacity .24s; }
+.jumping :is(main, .hero-foot, h1, .foot > div) { opacity: 0; }
+[tabindex="-1"]:focus { outline: none; }
 
 /* Shared pieces */
 .prose { max-width: 42rem; }
@@ -188,12 +196,13 @@ details[open] > summary .bar-v { transform: scaleY(0); }
 /* Footer: the eye again */
 .foot { min-height: 100vh; min-height: 100svh; display: flex; align-items: end; padding: 60vh var(--gutter) clamp(1.5rem, 3.6vw, 3rem); }
 .foot > div { flex: 1; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; align-items: end; text-shadow: 0 0 12px var(--night); }
-.foot-name { font: 640 clamp(1.5rem, 2.8vw, 2.6rem)/1.05 var(--display); font-stretch: 118%; letter-spacing: -.03em; }
+.foot-name { font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
 
 @media (max-width: 67.99rem) { .motion { position: absolute; top: calc(100svh - 3.75rem); bottom: auto; } }
 @media (max-width: 67.99rem) { .project, #experience, #skills { padding-top: 56vh; } .project { border-top: 0; } .project + .project { margin-top: 2rem; } }
+@media (max-width: 45rem) { h1 { font-size: 12.8vw; } }
 @media (max-width: 52rem) { .contacts { grid-template-columns: repeat(2, auto); } }
 @media (max-width: 36rem) { .contacts { gap: 0 1rem; font-size: .9rem; } .contacts .icon { display: none; } .hero-foot, .foot > div { padding-right: 0; padding-bottom: 3.25rem; } }
-@media (max-width: 23.5rem) { .foot-name { font-size: 1.3rem; } h2 { font-size: 1.75rem; } .contacts { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (max-width: 23.5rem) {  .contacts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { #eye, .motion, .rail, .foot { display: none; } body { background: #fff; color: #000; } .hero { min-height: 0; } a, .contacts a { color: #000; } }
