@@ -43,55 +43,10 @@
         "url": "Gheisari_Mohammadmahdi_CV_LLM_RAG.pdf",
         "download": true
       }
-    ]
+    ],
+    "statement": "I build vision and language systems that keep working on edge hardware, inside private networks and without an internet connection."
   },
-  "highlights": [
-    {
-      "date": "Oct 2026",
-      "title": "Edge Anomaly Inspection — public on GitHub",
-      "text": "Published an unsupervised defect-detection pipeline exported as a single ONNX model, with a one-command benchmark across PyTorch, ONNX Runtime and CoreML — see the Projects tab."
-    },
-    {
-      "date": "Oct 2026",
-      "title": "Open to AI/ML engineering roles",
-      "text": "Looking for an AI/ML engineering role in Italy or the Netherlands — computer vision, edge AI, or LLM/RAG systems. Available immediately."
-    },
-    {
-      "date": "Jul 2026",
-      "title": "NeuroLingo — planning to scale up",
-      "text": "Planning to scale NeuroLingo up to support more native languages and add more languages to learn."
-    },
-    {
-      "date": "Mar 2026",
-      "title": "M.Sc. Graduation (Data Science and Engineering)",
-      "text": "Graduated from Politecnico di Torino (Polito) with an M.Sc. in Data Science and Engineering."
-    },
-    {
-      "date": "Feb 2026",
-      "title": "NeuroLingo — implemented a prototype",
-      "text": "Implemented a prototype of NeuroLingo — see the Projects tab."
-    },
-    {
-      "date": "Sep 2025 - Jan 2026",
-      "title": "Chief Technology Officer (Machine Learning & Computer Vision)",
-      "text": "Took five defect-detection models from R&D to production on GPU-edge devices and led a team of six; inspection setup time went from 33 minutes to under 53 seconds."
-    },
-    {
-      "date": "Sep 2024 - Aug 2025",
-      "title": "R&D Scientist — Computer Vision & Deep Learning",
-      "text": "Developed thermography-based welding defect detection prototypes, including one-shot/low-data learning for limited labels."
-    },
-    {
-      "date": "Jul 2024 - Sep 2024",
-      "title": "Algorithm Development for Weld Path Optimization | Data Scientist Intern",
-      "text": "Built an STL mesh processing and path planning pipeline for robotic welding; achieved ~87% path match rate vs reference trajectories on an internal evaluation set."
-    },
-    {
-      "date": "Jun 2019 - May 2020",
-      "title": "Statistical Analyst (Market Research)",
-      "text": "Analyzed survey datasets for client studies, delivering segmentation insights and statistical testing results through concise reports for decision support."
-    }
-  ],
+  "highlights": [],
   "sectionsOrder": [
     "about",
     "skills",
@@ -104,115 +59,62 @@
   ],
   "sections": {
     "skills": {
-      "title": "Skills",
+      "title": "Tools",
       "categories": [
         {
-          "category": "Data Engineering",
-          "skills": [
-            "SQL",
-            "MySQL",
-            "ETL/ELT",
-            "REST APIs",
-            "PostgreSQL",
-            "Apache Spark",
-            "Hadoop",
-            "NoSQL",
-            "Linux"
-          ]
-        },
-        {
-          "category": "AI & Analytics",
+          "category": "Computer vision",
           "skills": [
             "PyTorch",
-            "LLMs/RAG",
-            "NumPy",
-            "pandas",
-            "Scikit-learn",
             "OpenCV",
-            "Statistics"
+            "Anomaly detection",
+            "One-shot and low-data learning",
+            "Thermal imaging"
           ]
         },
         {
-          "category": "LLM & RAG",
+          "category": "Edge and deployment",
           "skills": [
-            "Anthropic, OpenAI & Gemini APIs",
-            "Multi-provider routing & failover",
+            "ONNX",
+            "TensorRT",
+            "NVIDIA Jetson",
+            "Docker",
+            "Kubernetes",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "category": "Language models",
+          "skills": [
             "RAG",
-            "Embeddings & semantic search",
-            "PostgreSQL/pgvector",
             "Ollama",
-            "llama.cpp (GGUF)"
+            "llama.cpp",
+            "pgvector",
+            "Anthropic, OpenAI and Gemini APIs"
           ]
         },
         {
-          "category": "ML & DL",
-          "skills": [
-            "Computer Vision",
-            "Deep Learning",
-            "Machine Learning",
-            "Industrial defect detection",
-            "Optimization Algorithms"
-          ]
-        },
-        {
-          "category": "Data Analysis & Statistics",
-          "skills": [
-            "Data Science",
-            "Data Analysis",
-            "Statistical Data Analysis",
-            "Data Mining",
-            "Market Research"
-          ]
-        },
-        {
-          "category": "Programming",
+          "category": "Data and backend",
           "skills": [
             "Python",
             "C++",
-            "R",
-            "MATLAB",
+            "SQL",
+            "PostgreSQL",
             "Django"
           ]
         },
         {
-          "category": "MLOps & Deployment",
+          "category": "Statistics",
           "skills": [
-            "Docker",
-            "Kubernetes",
-            "ONNX",
-            "TensorRT",
-            "NVIDIA Jetson",
-            "CI/CD (GitHub Actions)",
-            "WandB",
-            "Edge deployment",
-            "Reproducible training & inference",
-            "Deployment packaging"
-          ]
-        },
-        {
-          "category": "Visualization & Reporting",
-          "skills": [
-            "Matplotlib",
-            "Tableau",
-            "Power BI",
-            "Excel",
-            "PowerPoint"
-          ]
-        },
-        {
-          "category": "Soft Skills",
-          "skills": [
-            "Team leadership (6 engineers)",
-            "Stakeholder communication",
-            "Customer-facing demos",
-            "Problem framing",
-            "Cross-functional collaboration"
+            "scikit-learn",
+            "NumPy",
+            "pandas",
+            "R"
           ]
         }
       ]
     },
     "experience": {
-      "title": "Work Experience",
+      "title": "Experience",
       "items": [
         {
           "title": "Chief Technology Officer (Machine Learning & Computer Vision)",
@@ -221,11 +123,11 @@
           "location": "Turin, Italy",
           "date": "Sep 2025 - Jan 2026",
           "bullets": [
-            "By September 2025 the one-shot detection prototypes worked well enough that the open question stopped being \"can this detect defects\" and became \"can a customer run this unattended on their line\" — I took the CTO title because that shift needed one person accountable for the whole path from model to deployed system, not a hand-off after the model was done.",
-            "Getting there meant re-deriving the ONNX export and quantization path for five PyTorch models myself and wiring the output into a Django/WebSocket service; the number that mattered to the customer was inspection setup time falling from 33 minutes to under 53 seconds, not model accuracy in isolation.",
-            "In production the models ran at the camera's full 25 FPS. Benchmarked on their own they reached 94 FPS, so once inference was optimized the bottleneck was camera capture and stream handling, not the model — more model tuning would not have moved the line rate.",
-            "For the QMS, I chose Ollama and a local RAG pipeline on PostgreSQL/pgvector over a cloud LLM on purpose — it's slower and less sharp than a hosted frontier model, but it meant SOP documents never left the customer's network, which mattered more than raw answer quality on an ISO 9001 shop floor. Every answer had to cite the SOP passage it came from, and when retrieval found nothing relevant the system said so instead of guessing.",
-            "Leading six engineers changed what I spent my own time on: less hands-on code, more review and architecture calls. The CAPA/SPC/PPAP automation and the semantic PDF comparison tool were mostly built by the team under direction I set, not code I wrote end to end."
+            "The prototypes worked, so the question changed from \"can it find defects?\" to \"can a customer run it without us?\" I became responsible for the whole path from model to installed system.",
+            "The number that mattered to the customer was setup time. It fell from 33 minutes to under 53 seconds.",
+            "In production the models kept up with the camera, at 25 frames per second. On their own they reached 94. The camera was the limit, so a faster model would have changed nothing.",
+            "For the document assistant I chose a local model over a stronger cloud one, because the customer's procedures could not leave their network. Every answer had to cite its source. When the search found nothing relevant, the assistant said so.",
+            "Leading six engineers meant less code and more decisions. The team built most of the quality-management tools, under direction I set."
           ]
         },
         {
@@ -235,9 +137,8 @@
           "location": "Turin, Italy",
           "date": "Sep 2024 - Aug 2025",
           "bullets": [
-            "At Therness R&D, data scarcity was the core challenge: standard CV models failed on thermal datasets. I focused on one-shot and low-data learning.",
-            "I built foundational algorithms that could detect defects with minimal examples and established a rigorous error-analysis workflow to harden models for field use.",
-            "This phase was about deep problem-solving and validating that the technology was viable before scaling to production."
+            "Standard vision models failed on our thermal data, because there were so few labeled defects. I worked on methods that learn from a handful of examples.",
+            "I also built the error analysis that showed us where each model failed, so we could fix it before field use."
           ]
         },
         {
@@ -247,9 +148,8 @@
           "location": "Brescia, Italy (remote)",
           "date": "Jul 2024 - Sep 2024",
           "bullets": [
-            "At Ades Consulting, I tackled the geometric challenge of automating weld paths by processing raw STL meshes to generate optimal robotic trajectories.",
-            "I developed a custom pipeline that analyzed mesh topology to predict the most efficient weld path, achieving a ~87% match rate with expert human trajectories.",
-            "The project sharpened my computational geometry and algorithm design skills, moving beyond pixel-based CV to vector-based spatial reasoning."
+            "A welding robot needs a path to follow. I built a pipeline that reads the 3D shape of a part and proposes one. It matched about 87% of the reference paths on an internal test set.",
+            "It taught me to think in geometry instead of pixels."
           ]
         },
         {
@@ -258,9 +158,8 @@
           "location": "Karaj, Iran",
           "date": "Jun 2019 - May 2020",
           "bullets": [
-            "At Shomal Market Insights, I learned the importance of data integrity while analyzing large survey datasets at scale.",
-            "Standard tools were too slow, so I optimized critical data-processing steps in C++ to improve runtime and reliability.",
-            "This experience marked my shift from a statistician analyzing the past to an engineer building tools for the future."
+            "I analyzed large survey datasets for client studies. The standard tools were too slow, so I rewrote the slow steps in C++.",
+            "That was the start of my move from statistics to engineering."
           ]
         },
         {
@@ -270,9 +169,8 @@
           "location": "Bandar Abbas, Iran",
           "date": "Sep 2016 - Sep 2017",
           "bullets": [
-            "At the University of Hormozgan, I analyzed 10 years of data from 5,000+ students to uncover employment drivers.",
-            "Using statistical modeling, I proposed curriculum interventions; employment rates improved by 8.4% after implementation.",
-            "It cemented my belief that rigorous data analysis translates directly into real-world impact."
+            "I studied ten years of data from more than 5,000 students to see what helped graduates find work.",
+            "I proposed changes to the curriculum. Employment rates rose by 8.4% after they were introduced."
           ]
         }
       ]
@@ -283,8 +181,8 @@
         {
           "title": "Edge Anomaly Inspection",
           "date": "Oct 2026",
-          "status": "Public — code, results and benchmark on GitHub",
-          "tagline": "Visual defect detection that learns only from images of good parts, packaged as a single ONNX model and benchmarked on every backend I could run it on, with each latency number reported next to the accuracy it costs.",
+          "status": "Public on GitHub, with code and results",
+          "tagline": "Finds defects on circuit boards after seeing only good ones. It ships as a single file, and every speed is reported next to its accuracy.",
           "stack": "Python · PyTorch · ONNX Runtime · CoreML · TensorRT · scikit-learn",
           "links": [
             {
@@ -295,48 +193,53 @@
           ],
           "narrative": [
             {
-              "heading": "Why this project",
+              "heading": "The problem",
               "body": [
-                "In factory inspection the hard constraint is rarely the model. Defect examples barely exist when a line starts, and whatever runs has to fit the hardware already sitting next to the camera. I wanted a public project that takes both constraints seriously, on data anyone can check: the VisA PCB dataset (Amazon Science, CC BY 4.0)."
+                "When a factory line starts, there are almost no images of defects. And the software has to fit the computer already sitting next to the camera. I wanted a public project that respects both limits, on data anyone can check: circuit board images from the VisA dataset (Amazon Science, CC BY 4.0)."
               ]
             },
             {
-              "heading": "One graph: image in, anomaly map out",
+              "heading": "The main decision: one file",
               "body": [
-                "The method is PatchCore. Patch features from a frozen ImageNet backbone are stored as a memory bank of what normal looks like, thinned with greedy coreset selection, and every test patch is scored by its distance to the nearest normal one. No defect images are used for training.",
-                "The engineering decision was what to export. The official PatchCore code runs the nearest-neighbour search with FAISS, outside the network, which is one more dependency to install, version and get wrong on a production PC. I wrote the feature pooling as a fixed matrix and the search as a single matrix multiply, so the backbone, the projection and the scoring export together as one ONNX graph. The target machine needs an ONNX runtime and nothing else."
+                "The method is called PatchCore. A pretrained network turns images of good boards into a memory of what normal looks like. Each part of a new image is scored by its distance from that memory.",
+                "The official code does that comparison in a separate library, FAISS. On a factory PC that is one more thing to install and one more thing to break. Here the comparison is plain matrix math inside the model. Image in, defect map out, one ONNX file."
               ]
             },
             {
-              "heading": "What the measurements said",
+              "heading": "What I measured",
               "body": [
-                "All numbers come from one run on an Apple M4, on the 200-image pcb1 test set (half of it defective), with every backend scored on the same images."
+                "One run on an Apple M4, with 200 test images, half of them defective."
               ],
               "points": [
                 {
                   "label": "Accuracy.",
-                  "text": "Image-level AUROC 0.936, pixel-level AUROC 0.995. Building the memory bank from all 904 normal training images instead of a 200-image sample, at a similar bank size, moved image AUROC from 0.914 to 0.936."
+                  "text": "AUROC of 0.936 for telling good boards from bad ones, and 0.995 at pixel level."
                 },
                 {
-                  "label": "GPU.",
-                  "text": "Fastest path: 23.8 ms per image in PyTorch on the M4 GPU (MPS), and 28.5 ms for the exported ONNX model on CoreML."
+                  "label": "On the GPU.",
+                  "text": "23.8 ms per image in PyTorch, and 28.5 ms for the exported model on CoreML."
                 },
                 {
-                  "label": "CPU, the result I didn't expect.",
-                  "text": "ONNX Runtime was slower than plain PyTorch on the M4's CPU (42.3 vs 34.5 ms), and INT8 quantization only brought it back to parity (35.2 ms). What INT8 did deliver was a model less than half the size, 135 MB down to 61 MB, for an image-AUROC cost of 0.007."
+                  "label": "On the CPU, a surprise.",
+                  "text": "ONNX Runtime was slower than plain PyTorch: 42.3 ms against 34.5. Compressing the model to INT8 only brought it back level, at 35.2 ms."
+                },
+                {
+                  "label": "Size.",
+                  "text": "INT8 cut the file from 135 MB to 61 MB. It cost 0.007 of image-level AUROC."
                 }
               ]
             },
             {
-              "heading": "What I took from it",
+              "heading": "What I learned",
               "body": [
-                "\"Quantize it and it gets faster\" is a claim about a specific processor, not a property of the model. PyTorch on Apple Silicon already uses well-tuned CPU kernels, so there was little left for ONNX Runtime to win. That is why the repository ships the benchmark rather than a headline number: one command reruns the whole comparison on the hardware that will actually be on the line."
+                "\"Quantize it and it gets faster\" is true on some processors and false on others. So the repository includes the benchmark itself. One command repeats the whole comparison on the machine that will do the job."
               ]
             },
             {
-              "heading": "What I'd do next",
+              "heading": "What is missing",
               "body": [
-                "The defects the model is least sure about are the small ones, such as thin trace damage or a single bent pin, because a 224-pixel input throws away the detail they live in. Higher input resolution or tiling is the first experiment. The Jetson path, a TensorRT FP16 build script in the repo, has not been run on real hardware yet, so I don't quote numbers for it."
+                "Small defects, such as a thin scratch or a bent pin, are the weakest cases, because a 224-pixel image loses the detail. Higher resolution is the first thing to try.",
+                "There is also a build script for NVIDIA Jetson. I have not run it on a real device, so I give no Jetson numbers."
               ]
             }
           ]
@@ -344,59 +247,48 @@
         {
           "title": "NeuroLingo",
           "date": "Jan 2026 – present",
-          "status": "Core complete — 212 tests passing. Voice shadowing in progress.",
-          "tagline": "An English-learning app for Farsi speakers, built around second-language acquisition research rather than flashcard convention: vocabulary is taught in whole sentences, never in isolation; reading is click-to-define; review scheduling is driven by spaced retrieval.",
+          "status": "212 tests passing. Speaking practice in progress.",
+          "tagline": "An English-learning app for Farsi speakers, designed to keep working with no internet and no API key.",
           "stack": "Python · Flet/Flutter · SQLite · llama.cpp · NumPy · PyInstaller",
           "narrative": [
             {
-              "heading": "The constraint",
+              "heading": "The problem",
               "body": [
-                "The target user may have no reliable internet and no API budget. That single requirement invalidated the standard architecture. A cloud-only LLM was out. So was the conventional RAG stack — FAISS plus sentence-transformers pulls in PyTorch, which is hundreds of megabytes to gigabytes before a single line of application code. For something intended to ship as a mobile binary, that is disqualifying.",
-                "So the interesting work here was subtractive: what can be removed and still leave the system functional?"
+                "The learner I had in mind has unreliable internet and no money for paid AI. A tutor that lives in the cloud would fail them. So would the usual search tools for AI apps, because they bring in PyTorch, which is far too heavy for a phone.",
+                "Most of the design work was deciding what to leave out."
               ]
             },
             {
-              "heading": "LLM routing with graceful degradation",
+              "heading": "Four models, one queue",
               "body": [
-                "Rather than commit to a vendor, I defined an abstract LLMProvider contract and implemented it four times — Anthropic, OpenAI, Gemini, and a local GGUF model served through llama.cpp.",
-                "A router sits above them and walks the chain, catching authentication and availability failures specifically rather than swallowing every exception, and terminating at local inference. The app degrades in quality when offline; it does not stop working.",
-                "Providers are injected through the constructor, so the entire routing path — including every failure branch — is testable against fakes without touching a live API."
+                "The app can use Anthropic, OpenAI, Gemini, or a model that runs on the device. It asks the preferred one first and moves down the list when a key is wrong or a service is down. The last stop is the local model, once one is installed. The answers get weaker offline, but there are still answers.",
+                "In the tests, each provider is replaced by a fake one. That way the failures can be tested without calling a paid service."
               ]
             },
             {
-              "heading": "Retrieval without the ML stack",
+              "heading": "Search without the heavy tools",
               "body": [
-                "I replaced the standard RAG components with two much smaller pieces:"
-              ],
-              "points": [
-                {
-                  "label": "Embeddings by hashing.",
-                  "text": "Text is tokenized into unigrams and bigrams, each token hashed into one of 4096 buckets, and the resulting vector L2-normalized. It is measurably less semantically sharp than a neural embedding — that is the honest tradeoff. In exchange it is deterministic, requires no training data, no model download, and no inference cost."
-                },
-                {
-                  "label": "Vector store as a matrix.",
-                  "text": "Vectors live in a NumPy array; similarity search is one matrix multiply against the normalized query. No index structure, no FAISS. At the scale this app operates on — a personal sentence deck, well under ten thousand entries — an index would cost more in complexity than it returns in latency."
-                }
+                "Text is turned into 4,096 numbers by hashing its words and word pairs. Finding a match is one matrix multiplication in NumPy. There is nothing to train, nothing to download and no GPU.",
+                "The price is meaning. This search is good with shared words and poor with paraphrases. For one person's deck, well under ten thousand sentences, I accepted that."
               ]
             },
             {
+              "heading": "How it teaches",
               "body": [
-                "Net dependency footprint for the entire retrieval path: NumPy."
+                "Words are always taught inside whole sentences. Reviews follow SM-2, the algorithm behind Anki. Every review is logged in SQLite, so the learning history is a record and never a guess."
               ]
             },
             {
-              "heading": "Learning engine",
+              "heading": "What I would change",
               "body": [
-                "SM-2 in pure Python — the algorithm behind Anki — tracking per-card ease factors and intervals across four grading levels. Zero dependencies, 41 unit tests.",
-                "Persistence is hand-written SQL over sqlite3 behind a repository abstraction: one class owns every query in the codebase. Connections are wrapped in a context manager that commits, rolls back, and closes without exception. WAL journaling for concurrent reads, cascading foreign keys, and an append-only review log so learning history can be reconstructed rather than inferred.",
-                "No ORM — for the same reason as no PyTorch. SQLite ships with Python."
+                "The search is the weakest part. A small compressed embedding model would probably fix most of it. I want to measure what it adds in size before I decide."
               ]
-            },
+            }
+          ],
+          "links": [
             {
-              "heading": "What I'd do differently",
-              "body": [
-                "The hashing embeddings are the weakest link. They handle lexical overlap well and semantic paraphrase poorly, which limits how useful retrieval is for a learner asking a question in their own words. A small quantized embedding model would close most of that gap at an acceptable size cost, and is the next thing I want to measure rather than assume."
-              ]
+              "label": "Code on GitHub",
+              "url": "https://github.com/mohammadgheisari1994/NeuroLingo"
             }
           ]
         },
@@ -405,53 +297,55 @@
           "organization": "Politecnico di Torino",
           "subtitle": "In collaboration with Therness S.r.l.",
           "date": "Sep 2024 - Mar 2026",
-          "status": "Completed — contributed to March 2026 M.Sc. graduation",
+          "status": "Completed, M.Sc. awarded March 2026",
           "stack": "PyTorch · OpenCV · Self-supervised learning · Edge inference (Jetson/TensorRT)",
-          "confidentialNote": "Code and data are confidential — Therness production dataset.",
+          "confidentialNote": "The code and data are confidential, because they come from Therness production.",
           "narrative": [
             {
-              "heading": "Why not just collect more labels",
+              "heading": "Why not collect more labels",
               "body": [
-                "At Therness, every labeled thermal defect image starts as a confirmed physical failure — someone has to find and verify a bad weld before it becomes a training example. That doesn't scale with a production timeline, so the real research question wasn't \"which classifier performs best\" but whether a model could learn what a normal weld's thermal signature looks like from mostly unlabeled sequences, and flag deviations from that, instead of needing an example of every failure mode in advance."
+                "Every labeled defect starts as a real bad weld that somebody had to find and confirm. That is too slow for a production schedule. So I asked whether a model could learn normal welds from mostly unlabeled thermal video, and flag what looks different."
               ]
             },
             {
-              "heading": "Self-supervised features over a supervised classifier",
+              "heading": "The trade-off I accepted",
               "body": [
-                "I pretrained on unlabeled thermal sequences with self-supervised learning to build the feature space, then layered one-shot / low-data detection on top using only a handful of labeled reference examples. The tradeoff is explicit: this setup can flag defect types the labeled set never saw, which a supervised classifier structurally cannot do, but its decision boundary is noisier than a model trained directly on labeled failures. I chose to accept that noise in exchange for not being blind to novel defects."
+                "The model first learns from unlabeled sequences. Then a handful of labeled examples show it what to detect. This way it can flag defect types nobody labeled, which a classifier trained only on known defects cannot do.",
+                "The cost is a noisier line between good and bad. I preferred that to being blind to new defects."
               ]
             },
             {
-              "heading": "Edge deployment was a constraint from day one, not an afterthought",
+              "heading": "Built for the machine it runs on",
               "body": [
-                "The inspection line couldn't depend on network connectivity or send thermal footage off-site, so the model had to run in real time on an on-prem edge device. That meant designing the CV preprocessing and inference pipeline around TensorRT-level optimization from the start — treating latency and memory as first-class requirements during model selection, not something to fix after the fact."
+                "The inspection line could not depend on a network or send footage outside. So speed and memory on the edge device were part of choosing the model from the first day."
               ]
             },
             {
-              "heading": "What's still open",
+              "heading": "What is still open",
               "body": [
-                "A weld's \"normal\" thermal signature drifts with material batch and ambient temperature, so there's still a manual QA checklist step before each production run to catch drift the model hasn't seen. If I extended this work, I'd turn that into a monitored drift metric instead of a pre-run checklist — the current version depends on someone remembering to look at it."
+                "A normal weld looks different with each batch of material and each change in room temperature. In this version, a person goes through a checklist before each run to catch that. I would replace the checklist with a drift measure that the system watches by itself."
               ]
             }
-          ]
+          ],
+          "tagline": "Can a model learn what a good weld looks like to a thermal camera, and flag everything else?"
         }
       ],
-      "additionalTitle": "Additional academic work",
+      "additionalTitle": "Smaller projects from university",
       "additional": [
         {
           "title": "Distributed & Federated Learning (CIFAR-100)",
           "date": "Mar 2024 - Sep 2024",
-          "description": "Benchmarked federated training against a communication-cost budget; layer freezing and adaptive local steps preserved most of the accuracy for a fraction of the communication."
+          "description": "Training one model across many devices without moving their data. Freezing layers and adapting the local steps kept most of the accuracy for a fraction of the communication."
         },
         {
           "title": "Optimized Voice Intent Detection for IoT Edge Devices",
           "date": "Sep 2023 - Jan 2024",
-          "description": "Quantized and pruned an NLP intent-classification model for IoT-grade hardware — the real work was measuring how much accuracy each compression step cost, not just confirming it still ran."
+          "description": "Compressed a voice-command model for small devices, and measured how much accuracy each step cost."
         },
         {
           "title": "Predicting Dengue Fever with Regression Analysis",
           "date": "Oct 2022 - Feb 2023",
-          "description": "Regression models forecasting weekly case counts from meteorological signals; the harder part was communicating uncertainty to non-technical stakeholders, not fitting the model."
+          "description": "Forecast weekly case counts from weather data. The hard part was explaining the uncertainty to people who don't work with models."
         }
       ]
     },
@@ -489,60 +383,22 @@
       "title": "Certificates",
       "items": [
         {
-          "title": "Git Essentials",
-          "issuer": "Packt",
-          "location": "Coursera",
-          "date": "Oct 2025"
-        },
-        {
           "title": "Introduction to Agile Development and Scrum",
           "issuer": "IBM",
           "location": "Coursera",
           "date": "Oct 2025"
         },
         {
-          "title": "Learn Python for Data Science (ML & Unsupervised Learning)",
-          "issuer": "Maven Analytics",
-          "location": "Udemy",
-          "date": "2024"
-        },
-        {
           "title": "Machine Learning and Deep Learning Specialization (8 courses)",
           "issuer": "DeepLearning.AI",
           "location": "Coursera",
-          "date": "Sep 2023",
-          "courses": [
-            "Supervised Machine Learning: Regression and Classification",
-            "Advanced Learning Algorithms",
-            "Unsupervised Learning, Recommenders, Reinforcement Learning",
-            "Neural Networks and Deep Learning",
-            "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
-            "Structuring Machine Learning Projects",
-            "Convolutional Neural Networks",
-            "Sequence Models"
-          ]
+          "date": "Sep 2023"
         },
         {
           "title": "Google Data Analytics Professional Certificate (8 courses)",
           "issuer": "Google",
           "location": "Coursera",
-          "date": "Mar 2022",
-          "courses": [
-            "Foundations: Data, Data, Everywhere",
-            "Ask Questions to Make Data-Driven Decisions",
-            "Prepare Data for Exploration",
-            "Process Data from Dirty to Clean",
-            "Analyze Data to Answer Questions",
-            "Share Data Through the Art of Visualization",
-            "Data Analysis with R Programming",
-            "Google Data Analytics Capstone: Complete a Case Study"
-          ]
-        },
-        {
-          "title": "Python (Basic) & SQL (Basic)",
-          "issuer": "HackerRank",
-          "location": "HackerRank",
-          "date": "2022"
+          "date": "Mar 2022"
         }
       ]
     },
@@ -564,56 +420,48 @@
       ]
     },
     "interests": {
-      "title": "Interests",
+      "title": "Outside work",
       "items": [
         {
-          "title": "Productivity & Personal Growth",
-          "description": "Listening to podcasts on productivity and personal development.",
-          "icon": "fas fa-headphones"
+          "title": "Football",
+          "description": "I watch it, and I play whenever I can."
+        },
+        {
+          "title": "City cycling",
+          "description": "My usual way to get around the city."
         },
         {
           "title": "Reading",
-          "description": "Books on technology, decision-making, and long-term learning.",
-          "icon": "fas fa-book-open"
-        },
-        {
-          "title": "Football",
-          "description": "Watching matches and playing whenever possible.",
-          "icon": "fas fa-futbol"
-        },
-        {
-          "title": "City Cycling",
-          "description": "Prefer cycling around the city for daily commutes.",
-          "icon": "fas fa-person-biking"
+          "description": "Mostly books on technology and decision-making."
         }
       ]
     },
     "about": {
       "title": "About",
       "intro": [
-        "I trained as a statistician before I trained as an engineer, so my default question about any model is what it gets wrong and how often — not just whether it works on the demo.",
-        "Most of the decisions in my work are about matching a system's complexity to its actual constraints, instead of defaulting to whatever tool is fashionable."
+        "I studied statistics before I became an engineer. So my first question about any model is where it fails, and how often.",
+        "My second question is where it has to run. The answer often decides more than the choice of model."
       ],
       "sections": [
         {
-          "heading": "Why I moved from R&D into ownership",
+          "heading": "How I work",
           "body": [
-            "I spent a year at Therness proving that one-shot and low-data learning could work on thermal welding data — the research question was real, and it took real time to answer honestly.",
-            "Once the prototypes worked, the harder problem stopped being modeling and became everything downstream of it: getting a model onto an edge device with no network dependency, building the service layer around it, and being the person a customer could actually hold accountable for the system running unattended on their line. I took the CTO title because I wanted to own that whole path, not hand it off after the interesting part was done."
+            "I start with the limits: the hardware next to the camera, the documents that may not leave the building, the user with no signal. They rule out most designs early.",
+            "Then I measure. In my public projects, every speed comes with the machine it ran on. If I have not tested something, I say so."
           ]
         },
         {
-          "heading": "What \"production-grade\" actually means to me",
+          "heading": "From research to a running system",
           "body": [
-            "It doesn't mean the highest-accuracy model. It means the model plus everything that has to be true around it: it degrades instead of failing when the network is down, it doesn't send a customer's documents to a cloud API when privacy matters more than raw answer quality, and someone other than me can debug it at 2am.",
-            "The two projects on this page are both examples of that same question — what does this system actually need, and what can I honestly leave out — applied to very different constraints: an industrial edge device with a hard network requirement, and a phone with no internet at all."
+            "At Therness I spent a year finding out whether a model could learn weld defects from very few examples. Once it could, a harder problem started: getting it to run unattended on a customer's line.",
+            "I took the CTO role to own that whole path, from the model to the person using it."
           ]
         },
         {
           "heading": "What I'm looking for",
           "body": [
-            "An AI/ML engineering role in Italy or the Netherlands where the model has to work under real constraints: edge hardware, private data, unreliable networks, or a customer who needs it to run without someone watching.",
-            "I have about two years of hands-on work behind me, so I'm early in my career. I'd rather join a team where I can learn from people who have shipped more than I have, and take on more as I earn it."
+            "An AI or ML engineering role in Italy or the Netherlands, close to real users and real limits. I live in Turin, I'm open to relocating, and I can start now.",
+            "I have about two years of hands-on work, so I'm early in my career. I want to work next to people who have shipped more than I have."
           ]
         }
       ]

@@ -21,7 +21,7 @@ function hero(profile) {
     return `<header class="hero" id="top" data-scene="eye">
         <h1><span>${esc(first)}</span> <span>${esc(profile.lastName || "")}</span></h1>
         <div class="hero-foot">
-            <p class="role">${splitDots(profile.role).map((r) => `<span>${esc(r)}</span>`).join(" ")}</p>
+            <div><p class="role">${splitDots(profile.role).map((r) => `<span>${esc(r)}</span>`).join(" ")}</p>${profile.statement ? `<p class="statement">${esc(profile.statement)}</p>` : ""}</div>
             <ul class="contacts">${contactLinks(profile.contacts)}</ul>
         </div>
     </header>`;

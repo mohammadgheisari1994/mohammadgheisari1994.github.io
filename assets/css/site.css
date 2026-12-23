@@ -46,6 +46,7 @@ h1 span { display: block; }
 .hero-foot, .foot > div { padding-right: 2.5rem; }
 .role { font: 500 clamp(1.2rem, 1.9vw, 1.8rem)/1.25 var(--display); }
 .role span { display: block; }
+.statement { max-width: 25rem; margin-top: .7rem; color: #cdd6f0; line-height: 1.5; }
 .contacts { display: grid; grid-template-columns: repeat(3, auto); gap: .1rem 2.25rem; font: 500 1rem/1.4 var(--display); }
 .contacts a { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 0; color: var(--ink); text-decoration-color: #6d7db3; white-space: nowrap; }
 .contacts .get { color: var(--gold); font-weight: 640; }

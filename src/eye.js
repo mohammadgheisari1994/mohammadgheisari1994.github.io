@@ -92,7 +92,7 @@ const wide = () => innerWidth >= 1088;
 
 // Where each shape stands. at: [x, y, size] in half-screen-heights. dim: brightness behind text. pupil: iris opening.
 const scenes = {
-    eye: { shape: 0, at: (r) => (r > 1.05 ? [r * 0.46, 0.11, Math.min(0.78, r * 0.5)] : [0, 0.14, r * 0.88]), dim: 1, pupil: 0, eye: 1 },
+    eye: { shape: 0, at: (r) => (r > 1.05 ? [r * 0.46, 0.11, Math.min(0.78, r * 0.5)] : [0, 0.25, r * 0.80]), dim: 1, pupil: 0, eye: 1 },
     dive: { shape: 0, at: (r) => inside(r, 0.36, 0), dim: 0.8, quiet: 1, pupil: 0.52, eye: 0 },
     deep: { shape: 0, still: 1, at: (r) => inside(r, 0.46, 0.12), dim: 0.7, quiet: 1, pupil: 0.52, eye: 0 },
     board: { shape: 2, at: (r) => side(r, 0.88), dim: 1, eye: 0 },
