@@ -10,10 +10,11 @@ const ext = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener nor
 const facts = (...list) => `<ul class="facts">${list.filter(Boolean).map((f) => `<li>${f}</li>`).join("")}</ul>`;
 const figure = (title) => (figures[title] ? figures[title]() : "");
 
+// Profiles in one row, CVs side by side in the next, whatever the number of either.
 function contactLinks(contacts = []) {
-    return contacts
-        .map((c) => `<li><a${c.type === "resume" ? ' class="get"' : ""} href="${esc(c.url)}"${c.download ? " download" : ext(c.url)}>${icons[c.type] || icons.link}<span>${esc(c.label || c.value)}</span></a></li>`)
-        .join("");
+    const link = (c) => `<li><a${c.type === "resume" ? ' class="get"' : ""} href="${esc(c.url)}"${c.download ? " download" : ext(c.url)}>${icons[c.type] || icons.link}<span>${esc(c.label || c.value)}</span></a></li>`;
+    const row = (list) => (list.length ? `<ul>${list.map(link).join("")}</ul>` : "");
+    return `<div class="contacts">${row(contacts.filter((c) => c.type !== "resume"))}${row(contacts.filter((c) => c.type === "resume"))}</div>`;
 }
 
 function hero(profile) {
@@ -22,7 +23,7 @@ function hero(profile) {
         <h1><span>${esc(first)}</span> <span>${esc(profile.lastName || "")}</span></h1>
         <div class="hero-foot">
             <div><p class="role">${splitDots(profile.role).map((r) => `<span>${esc(r)}</span>`).join(" ")}</p>${profile.statement ? `<p class="statement">${esc(profile.statement)}</p>` : ""}</div>
-            <ul class="contacts">${contactLinks(profile.contacts)}</ul>
+            ${contactLinks(profile.contacts)}
         </div>
     </header>`;
 }
@@ -97,7 +98,7 @@ export function renderPage(data) {
         <main>${list.map((s) => `<section id="${s.id}"${sectionScenes[s.id] ? ` data-scene="${sectionScenes[s.id]}"` : ""} aria-labelledby="h-${s.id}"><h2 id="h-${s.id}">${esc(s.title)}</h2>${s.html}</section>`).join("")}</main>
     </div>
     <button type="button" class="motion" id="motion" aria-pressed="false" aria-label="Pause the background">${icons.pause}${icons.play}</button>
-    <footer class="foot" data-scene="close"><div><p class="foot-name">${esc(data.profile.fullName)}</p><ul class="contacts">${contactLinks(data.profile.contacts)}</ul></div></footer>`;
+    <footer class="foot" data-scene="close"><div><p class="foot-name">${esc(data.profile.fullName)}</p>${contactLinks(data.profile.contacts)}</div></footer>`;
 }
 
 export function fingerprint(text) {

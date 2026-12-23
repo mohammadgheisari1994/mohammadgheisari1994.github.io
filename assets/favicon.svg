@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><radialGradient id="i" cx="32" cy="32" r="27" gradientUnits="userSpaceOnUse">
-    <stop offset=".36" stop-color="#ffb547"/><stop offset=".55" stop-color="#ffd98a"/><stop offset=".64" stop-color="#3fd3ee"/><stop offset=".9" stop-color="#2f6bff"/><stop offset="1" stop-color="#1a2fb8"/>
-  </radialGradient></defs>
-  <rect width="64" height="64" rx="12" fill="#03040c"/>
-  <circle cx="32" cy="32" r="27" fill="url(#i)"/><circle cx="32" cy="32" r="11" fill="#03040c"/><circle cx="26" cy="25" r="3.500" fill="#eef2ff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="7" fill="#03040c"/><path d="M14.5 48.74V15.26H28.05L30.45 27.06Q30.62 27.87 30.9 29.31Q31.17 30.74 31.48 32.3Q31.8 33.87 32.03 35.15H32.47Q32.67 34.15 32.94 32.73Q33.22 31.31 33.5 29.82Q33.79 28.33 34.01 27.09L36.35 15.26H49.5V48.74H40.21V37.95Q40.21 35.65 40.27 33.51Q40.33 31.38 40.39 29.67Q40.46 27.97 40.46 27.03H40.04Q39.92 27.8 39.72 28.84Q39.51 29.89 39.31 30.88Q39.11 31.88 38.92 32.6L35.49 48.74H28.12L24.67 32.6Q24.52 31.88 24.3 30.88Q24.07 29.89 23.89 28.84Q23.71 27.8 23.57 27.05H23.15Q23.23 28.27 23.29 30.11Q23.35 31.94 23.39 33.99Q23.43 36.03 23.43 37.95V48.74Z" fill="#eef2ff"/><path d="M6.500 19V6.500H19M45 6.500h12.500V19M57.500 45v12.500H45M19 57.500H6.500V45" fill="none" stroke="#ffb547" stroke-width="5"/></svg>

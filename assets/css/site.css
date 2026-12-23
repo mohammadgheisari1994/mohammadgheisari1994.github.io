@@ -48,7 +48,9 @@ h1 span { display: block; }
 .role { font: 500 clamp(1.2rem, 1.9vw, 1.8rem)/1.25 var(--display); }
 .role span { display: block; }
 .statement { max-width: 25rem; margin-top: .7rem; color: #cdd6f0; line-height: 1.5; }
-.contacts { display: grid; grid-template-columns: repeat(3, auto); gap: .1rem 2.25rem; font: 500 1rem/1.4 var(--display); }
+
+.contacts ul { display: flex; flex-wrap: wrap; gap: .1rem 2.25rem; }
+.contacts { font: 500 1rem/1.4 var(--display); }
 .contacts a { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 0; color: var(--ink); text-decoration-color: #6d7db3; white-space: nowrap; }
 .contacts .get { color: var(--gold); font-weight: 640; }
 .contacts a:hover { color: var(--gold); text-decoration-color: currentColor; }
@@ -202,9 +204,9 @@ details[open] > summary .bar-v { transform: scaleY(0); }
 
 @media (max-width: 67.99rem) { .motion { position: absolute; top: calc(100svh - 3.75rem); bottom: auto; } }
 @media (max-width: 67.99rem) { .project, #experience, #skills { padding-top: 56vh; } #about { padding-top: 48vh; } .project { border-top: 0; } .project + .project { margin-top: 2rem; } }
+@media (max-width: 45rem) { .hero { min-height: max(100svh, 45rem); } .motion { top: calc(max(100svh, 45rem) - 3.75rem); } }
 @media (max-width: 45rem) { h1 { font-size: 12.8vw; } }
-@media (max-width: 52rem) { .contacts { grid-template-columns: repeat(2, auto); } }
-@media (max-width: 36rem) { .contacts { gap: 0 1rem; font-size: .9rem; } .contacts .icon:not(.icon-brand) { display: none; } .contacts a { gap: .45rem; } .hero-foot, .foot > div { padding-right: 0; padding-bottom: 3.25rem; } }
-@media (max-width: 24.2rem) {  .contacts { grid-template-columns: 1fr; } }
+@media (max-width: 36rem) { .contacts { font-size: .9rem; } .contacts ul { gap: 0 1.25rem; } .contacts .icon:not(.icon-brand) { display: none; } .contacts a { gap: .45rem; } .hero-foot, .foot > div { padding-right: 0; padding-bottom: 3.25rem; } }
+@media (max-width: 22rem) { .contacts { font-size: .84rem; } .contacts ul { gap: 0 .9rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { #eye, .motion, .rail, .foot { display: none; } body { background: #fff; color: #000; } .hero { min-height: 0; } a, .contacts a { color: #000; } }
