@@ -75,15 +75,16 @@ const GLINT = H+`uniform float B;void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;v
  vec3 c=vec3(1.,.66,.20)*line*1.15;float r=length(q-vec2(.03,-.05));c+=vec3(.05,.092,.165)*smoothstep(.05,0.,abs(r-.78))*smoothstep(.2,.95,dot(normalize(q),normalize(vec2(.6,-.8))));
  o=vec4(c*on*E*E*E*E,1);}`;
 const DOWN = `#version 300 es
-precision highp float;uniform sampler2D A;uniform vec2 S;uniform vec2 K;out vec4 o;void main(){vec2 u=gl_FragCoord.xy/S;vec4 c=vec4(0);
- if(K.x+K.y==0.){vec2 e=1./S;c=(texture(A,u+e*vec2(.25,.25))+texture(A,u-e*vec2(.25,.25))+texture(A,u+e*vec2(-.25,.25))+texture(A,u+e*vec2(.25,-.25)))*.25;c.rgb=max(c.rgb-.55,0.)+c.rgb*.12;c.rgb=min(c.rgb,vec3(6.));}
+precision highp float;uniform sampler2D A;uniform vec2 S;uniform vec2 K;uniform float H;out vec4 o;void main(){vec2 u=gl_FragCoord.xy/S;vec4 c=vec4(0);
+ if(K.x+K.y==0.){vec2 e=1./S;c=(texture(A,u+e*vec2(.25,.25))+texture(A,u-e*vec2(.25,.25))+texture(A,u+e*vec2(-.25,.25))+texture(A,u+e*vec2(.25,-.25)))*.25;if(H>0.)c.rgb=max(c.rgb-.55,0.)+c.rgb*.12;c.rgb=min(c.rgb,vec3(H>0.?6.:1.6));}
  else{float w[5]=float[5](.227,.1946,.1216,.054,.0162);c=texture(A,u)*w[0];for(int i=1;i<5;i++){vec2 d=K*float(i)*1.6/S;c+=(texture(A,u+d)+texture(A,u-d))*w[i];}}o=c;}`;
 const POST = `#version 300 es
-precision highp float;uniform sampler2D A;uniform sampler2D B1;uniform sampler2D B2;uniform vec2 S;uniform float T;uniform vec4 U;uniform vec3 X;out vec4 o;
+precision highp float;uniform sampler2D A;uniform sampler2D B1;uniform sampler2D B2;uniform sampler2D B3;uniform vec2 S;uniform float T;uniform vec4 U;uniform vec3 X;out vec4 o;
 void main(){vec2 u=gl_FragCoord.xy/S;vec2 v=u-.5;vec3 a=texture(A,u).rgb;a.r=texture(A,u-v*.0028).r;a.b=texture(A,u+v*.0028).b;
  vec3 b=texture(B1,u).rgb*.75+texture(B2,u).rgb*1.05;vec2 e=(u*2.-1.)*vec2(S.x/S.y,1.);float d=length(e-U.xy)/U.z;b*=mix(1.,.10+.9*smoothstep(.55,1.25,d),U.w);
  float lo=smoothstep(-.42,-.86,e.y)*U.w;a*=1.-.78*lo;b*=1.-.7*lo;
- float sc=mix(X.x,1.,smoothstep(X.y,X.z,u.x));a*=sc;b*=sc*sc;
+ // Out of focus behind text: the sharp particles give way to a soft glow of the same shape and colour.
+ float sc=mix(X.x,1.,smoothstep(X.y,X.z,u.x));a*=sc*sc;b*=sc*sc;vec3 g=texture(B3,u).rgb*.34;g/=1.+max(g.r,max(g.g,g.b))*5.4;a+=g*(1.-sc);
  vec3 c=a+b*.8;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./1.35));
  float n=fract(sin(dot(gl_FragCoord.xy+fract(T)*61.,vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)*.022;c*=1.-dot(v,v)*.45;o=vec4(c,1);}`;
 
@@ -151,8 +152,8 @@ export function startEye() {
         W = canvas.width = Math.max(2, Math.round(innerWidth * d));
         HH = canvas.height = Math.max(2, Math.round(innerHeight * d));
         rt.forEach((r) => { gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f); });
-        const half = [W >> 2 || 1, HH >> 2 || 1], small = [W >> 4 || 1, HH >> 4 || 1];
-        rt = [target(W, HH), target(...half), target(...half), target(...small), target(...small)];
+        const half = [W >> 2 || 1, HH >> 2 || 1], small = [W >> 4 || 1, HH >> 4 || 1], eighth = [W >> 3 || 1, HH >> 3 || 1];
+        rt = [target(W, HH), target(...half), target(...half), target(...small), target(...small), target(...eighth), target(...eighth)];
     }
 
     // Each element with data-scene pulls its shape in while its top edge travels up the screen.
@@ -170,7 +171,7 @@ export function startEye() {
         const next = stops[k > 0 ? i + 1 : i], top = next.el.getBoundingClientRect().top / innerHeight, ease = (v) => v * v * (3 - 2 * v);
         // Bright while the shape has the screen to itself, faint once text is over it.
         const lit = wide() ? 1 : next.scene.still ? 0 : next.scene.quiet ? ease(clamp((top - 0.2) / 0.35, 0, 1))
-            : ease(clamp((0.6 - top) / 0.35, 0, 1)) * ease(clamp((top + 0.30) / 0.27, 0, 1));
+            : ease(clamp((0.6 - top) / 0.35, 0, 1)) * ease(clamp((top + 0.18) / 0.20, 0, 1));
         const from = stops[i].scene, to = (stops[i + 1] || stops[i]).scene, e = k * k * (3 - 2 * k), a = from.at(ratio), b = to.at(ratio);
         view = {
             from, to, k, lit,
@@ -179,7 +180,7 @@ export function startEye() {
         };
         // Diving in or out, the iris passes behind the contact links: dim it on the way.
         if (from.shape === to.shape && from.eye !== to.eye) view.dim *= 1 - 0.68 * ease(Math.min(1, 3 * Math.min(k, 1.15 - k)));
-        view.faint = mix(0.05, 0.075, mix(from.quiet || 0, to.quiet || 0, e));
+        view.faint = 0;
         if (!held) return;
         const w = clamp((performance.now() - warpAt) / 1200, 0, 1), m = ease(w), was = held, now = view;
         if (w >= 1) { held = null; return; }
@@ -202,7 +203,7 @@ export function startEye() {
         gl.uniform3f(p.u("C"), (click.x - x) / s, (click.y - y) / s, click.age);
         gl.uniform1f(p.u("E"), view.eye);
     }
-    function pass(to, texture, kx, ky) {
+    function pass(to, texture, kx, ky, glow = 1) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, to.f);
         gl.viewport(0, 0, to.w, to.h);
         gl.useProgram(down.p);
@@ -211,6 +212,7 @@ export function startEye() {
         gl.uniform1i(down.u("A"), 0);
         gl.uniform2f(down.u("S"), to.w, to.h);
         gl.uniform2f(down.u("K"), kx, ky);
+        gl.uniform1f(down.u("H"), glow);
         triangle();
     }
     function draw() {
@@ -232,18 +234,20 @@ export function startEye() {
         gl.drawArrays(gl.POINTS, 0, count);
         common(glint); gl.uniform1f(glint.u("B"), pupil); triangle();
         gl.disable(gl.BLEND);
+        // Defocused copy of the scene, then the bloom.
+        pass(rt[1], rt[0].t, 0, 0, 0); pass(rt[5], rt[1].t, 0.6, 0); pass(rt[6], rt[5].t, 0, 0.6); pass(rt[5], rt[6].t, 1, 0); pass(rt[6], rt[5].t, 0, 1);
         pass(rt[1], rt[0].t, 0, 0); pass(rt[2], rt[1].t, 1, 0); pass(rt[1], rt[2].t, 0, 1); pass(rt[3], rt[1].t, 1, 0);
         pass(rt[4], rt[3].t, 0, 1); pass(rt[3], rt[4].t, 1.5, 0); pass(rt[4], rt[3].t, 0, 1.5);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, W, HH);
         gl.useProgram(post.p);
-        [rt[0], rt[1], rt[4]].forEach((r, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, r.t); gl.uniform1i(post.u(["A", "B1", "B2"][i]), i); });
+        [rt[0], rt[1], rt[4], rt[6]].forEach((r, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, r.t); gl.uniform1i(post.u(["A", "B1", "B2", "B3"][i]), i); });
         gl.uniform2f(post.u("S"), W, HH);
         gl.uniform1f(post.u("T"), time);
         gl.uniform4f(post.u("U"), x + clamp((pointer.x - x) / s, -2, 1.6) * s * 0.045, y + clamp((pointer.y - y) / s, -1, 1) * s * 0.045, pupil * s, view.eye * clamp((time - 1.6) / 1.4, 0, 1));
         // Behind text the light is turned down; on wide screens only on the text side.
         const quiet = Math.min(1, (1 - view.eye) * 1.7);
-        if (wide()) gl.uniform3f(post.u("X"), mix(1, 0.05, quiet), (gap[0] + 1) / 2 - 0.02, (gap[0] + 1) / 2 + 0.08);
+        if (wide()) gl.uniform3f(post.u("X"), mix(1, 0, quiet), (gap[0] + 1) / 2 - 0.02, (gap[0] + 1) / 2 + 0.08);
         else gl.uniform3f(post.u("X"), mix(1, view.faint + (1 - view.faint) * view.lit, quiet), 2, 3);
         triangle();
     }

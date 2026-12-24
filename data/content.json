@@ -118,10 +118,10 @@
           "date": "Sep 2025 - Jan 2026",
           "bullets": [
             "The prototypes worked, so the question changed from \"can it find defects?\" to \"can a customer run it without us?\" I became responsible for the whole path from model to installed system.",
+            "The defect detection was my own work, code included. I also led six engineers, so I spent more time on decisions than on code. The team built most of the quality-management tools, under direction I set.",
             "The number that mattered to the customer was setup time. It fell from 33 minutes to under 53 seconds.",
             "In production the models kept up with the camera, at 25 frames per second. On their own they reached 94. The camera was the limit, so a faster model would have changed nothing.",
-            "For the document assistant I chose a local model over a stronger cloud one, because the customer's procedures could not leave their network. Every answer had to cite its source. When the search found nothing relevant, the assistant said so.",
-            "Leading six engineers meant less code and more decisions. The team built most of the quality-management tools, under direction I set."
+            "For the document assistant I chose a local model over a stronger cloud one, because the customer's procedures could not leave their network. Every answer had to cite its source. When the search found nothing relevant, the assistant said so."
           ]
         },
         {
@@ -434,6 +434,10 @@
         {
           "title": "Reading",
           "description": "Mostly books on technology and decision-making."
+        },
+        {
+          "title": "Tech podcasts",
+          "description": "I listen to podcasts about technology."
         }
       ]
     },
@@ -449,7 +453,7 @@
           "body": [
             "I start with the limits: the hardware next to the camera, the documents that may not leave the building, the user with no signal. They rule out most designs early.",
             "Then I measure. In my public projects, every speed comes with the machine it ran on. If I have not tested something, I say so.",
-            "In my public projects, I set the design and the tests, and an AI coding agent wrote much of the code."
+            "I set the design and the tests for those projects, and an AI coding agent wrote much of the code."
           ]
         },
         {
@@ -462,7 +466,7 @@
         {
           "heading": "What I'm looking for",
           "body": [
-            "An AI or ML engineering role in Italy or the Netherlands, close to real users and real limits. I live in Turin, I'm open to relocating, and I can start now.",
+            "An AI or ML engineering role, close to real users and real limits. I'm open to relocating, and I can start now.",
             "I have about two years of hands-on work, so I'm early in my career. I want to work next to people who have shipped more than I have."
           ]
         }
