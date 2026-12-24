@@ -148,7 +148,7 @@ export function startEye() {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let W, HH, rt = [], quality = 1, time = 0, last = 0, frame = 0, slow = 0, paused = false, pupil = 0.34, flow = 0, focus = 1;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, seen: -9 }, click = { x: 9, y: 9, age: 99 };
-    let view = { from: scenes.eye, to: scenes.eye, k: 0, at: [0, 0, 1], dim: 1, eye: 1, open: 0 };
+    let view = { from: scenes.eye, to: scenes.eye, k: 0, at: [0, 0, 1], dim: 1, eye: 1, open: 0, lit: 1 };
 
     function size() {
         const d = Math.min(devicePixelRatio || 1, 2) * quality;
@@ -283,6 +283,7 @@ export function startEye() {
         last = now;
         if (document.hidden) return;
         const dt = Math.min(0.05, gap / 1000 || 0.016);
+        look();
         advance(dt);
         // The lens needs a moment too, so a quick scroll never snaps from sharp to soft.
         focus += (view.lit - focus) * (1 - Math.exp(-dt * 3.2));
